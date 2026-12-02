@@ -1,0 +1,57 @@
+content.innerHTML = 
+    <div class="heart">${current === 5 ? "💗" : "❤️"}</div>
+    <h1>${pages[current].title}</h1>
+    <div class="message">${pages[current].text}</div>
+  ;
+
+  document.getElementById("prev").disabled = current === 0;
+
+  document.getElementById("next").textContent =
+    current === pages.length - 1 ? "FINISH ❤️" : "NEXT →";
+
+  document.getElementById("bar").style.width =
+    ((current + 1) / pages.length * 100) + "%";
+
+  document.getElementById("page").textContent =
+    String(current + 1).padStart(2,"0") + " / 06";
+}
+
+function changePage(direction) {
+  if (current === pages.length - 1 && direction === 1) {
+    document.getElementById("content").innerHTML = 
+      <div class="heart">❤️🫂❤️</div>
+      <div class="final">
+        ربنا يخليك ليا يا بابا
+        <br>
+        وتفضل دايماً في حياتي
+        <br>
+        بحبك للأبد ❤️
+      </div>
+      <div class="message">من بنتك اللي بتحبك أوي ♥️</div>
+    ;
+
+    document.getElementById("next").textContent = "❤️";
+    document.getElementById("next").disabled = true;
+    return;
+  }
+
+  current += direction;
+  current = Math.max(0, Math.min(current, pages.length - 1));
+  render();
+}
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 35; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  stars.appendChild(star);
+}
+
+</script>
+</body>
+</html>
